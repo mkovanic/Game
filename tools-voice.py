@@ -2,7 +2,8 @@
 #   node tools-export.mjs > lines.json
 #   python3 tools-voice.py lines.json                 # pregeneruje dist/voice/sk-*.mp3 + manifest
 #   python3 tools-voice.py lines.json --sample OUT k1 k2 …   # len ukážky vybraných replík
-# Slovenčina aj angličtina sa generujú celé nanovo (Microsoft neurálne hlasy).
+# Generuje len ANGLIČTINU (Microsoft neurálne hlasy). Slovenčina je z ElevenLabs: tools/voice-elevenlabs.py
+# (starý slovenský edge-tts dabing: --sk).
 import asyncio, edge_tts, edge_tts.communicate as C, inspect, textwrap, json, subprocess, os, sys, tempfile
 
 # edge-tts natvrdo žiada 48 kb/s – vyžiadame 96 kb/s (neurálny hlas je natívne 24 kHz).
@@ -61,8 +62,9 @@ async def main():
             await tts(l['sk'], l['who'], f'{tmp}/r.mp3'); ff('-i', f'{tmp}/r.mp3', '-af', AF, *ENC, f'{out}/{k}.mp3')
             print(k, l['who'])
         return
-    man = {}
-    for lang in ('sk', 'en'):
+    langs = ('sk',) if '--sk' in sys.argv else ('en',)
+    man = {k: v for k, v in json.load(open(MAN)).items() if k.split('/')[0] not in langs}
+    for lang in langs:
         for ch in dict.fromkeys(l['ch'] for l in lines):
             pos = 0.0; lst = []
             for i, l in enumerate(x for x in lines if x['ch'] == ch):

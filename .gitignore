@@ -1,3 +1,7 @@
 node_modules/
 .DS_Store
 site/
+.voice-cache/
+obsadenie-hlasov.html
+lines.json
+ukazka-dabingu/

@@ -1,0 +1,92 @@
+{
+ "narrator": {
+  "voice_id": "5wX6BPiNfXvFj6d0MzVa",
+  "public_owner_id": "7eb00f282212d3358d73422faeaae8bdf50f50e880f154be6ebddaac644cb7bc",
+  "name": "Dušan - Ideal storyteller"
+ },
+ "player": {
+  "voice_id": "8zZZVbHbPmbH2dgRv87g",
+  "public_owner_id": "5aec7684edba3cc4bb4ee9d691ced09978fce5b4cf41bb91457fdb541ea4a881",
+  "name": "Brian - Calm & Young"
+ },
+ "katka": {
+  "voice_id": "9Nd358gE1qQp0pDh8FgP",
+  "public_owner_id": "878d72b9cfd1f5174f8e5b42cfa09fdb86be00bcd3a4aad6ec776061c5012790",
+  "name": "Julia - Young & Airy"
+ },
+ "anna": {
+  "voice_id": "GsFe19Xn8iGqNR2RxINi",
+  "public_owner_id": "1426811503379b0a978c299fd1247eb39c4a9b2a273c368bbd53e7a9994b4c1a",
+  "name": "Jolana"
+ },
+ "vb": {
+  "voice_id": "DXwrzy2wtKORwDTbsMwk",
+  "public_owner_id": "e300b216863792011c2749b9d8fd44fb9cb6e455dc40b46311c3c6905766c867",
+  "name": "Jaro"
+ },
+ "vlado": {
+  "voice_id": "cplwxUXg1o6YMGPOYRbt",
+  "public_owner_id": "d0b26cae8436d921983d3805a0bf0b7811bc220d0963f3c7c066dc1c33a57f43",
+  "name": "Tibor"
+ },
+ "peto": {
+  "voice_id": "2ST3sI2j7fz4A5oXjnbA",
+  "public_owner_id": "7ec645336bb33f52d97ec8e9cd36a78b65aec902cdeb0229b8bb7f384b9c8994",
+  "name": "Adam - Young and Energetic"
+ },
+ "kollar": {
+  "voice_id": "eDJf0GpIpTn83RQxRVGh",
+  "public_owner_id": "164fe6f79989b412d8e59f6eac38d32f7c2db28926a8dade55c361f94125a15f",
+  "name": "Rastislav"
+ },
+ "zuzana": {
+  "voice_id": "azfErS4stIFaZiJsTHZo",
+  "public_owner_id": "6ed5b6c832cc13a1248da71fc6c21ba17baab0fabdca65cef284f14bd8f1b280",
+  "name": "Suzie - Warm & Natural"
+ },
+ "igor": {
+  "voice_id": "OjH3kd1hF4veZngfTzH0",
+  "public_owner_id": "ae22bfc2538521b6259c4fb75449beba86ee19fcf9f6cbdd45d3cba119969e14",
+  "name": "Lister - Commercial, Ads & Promo"
+ },
+ "otec": {
+  "voice_id": "bYqmvVkXUBwLwYpGHGz3",
+  "public_owner_id": "248d7ca0abf0fb3dcfbdef83fc8df12362fa4b11250615a78378786202e5a91a",
+  "name": "Andrej - Balanced and Airy"
+ },
+ "milan": {
+  "voice_id": "Zai7B4Aol2bJtneyq0L1",
+  "public_owner_id": "353bad39b374633a2235fdc7fa269d3d2249ad5f236c742959b2c3f74bd13a01",
+  "name": "Luki Zajo - Lively, Deep and Focused"
+ },
+ "ondrej": {
+  "voice_id": "T4CPtAHlrClEH8iCFo2h",
+  "public_owner_id": "7efd33b5824831b0b22036897bfedf97914e0b7ddb8eb5a85cee941d814e4c67",
+  "name": "Richard Vavrena - Reflective and Clear"
+ },
+ "zuzka": {
+  "voice_id": "xT8vKMZLI8RxWI3JZMPJ",
+  "public_owner_id": "5bf4879f7541b137e349b056cd696d11a35dd1afb7105df9919571adf289eadf",
+  "name": "Mia - Kind, Energetic, Calm"
+ },
+ "jozef": {
+  "voice_id": "vDsYEDLGOSpA5tM21hus",
+  "public_owner_id": "a8fd762496a55da610816d0b40ad6cd0366f408dcfab6ba5efdae67a922d8895",
+  "name": "Martin - Slovak"
+ },
+ "guard": {
+  "voice_id": "4t8KB4zQBYNMJ6SS6Wq2",
+  "public_owner_id": "35e618737250db3419eb7143f247140ae7908cbb189a40c524410eb4b2ad561f",
+  "name": "Tomas H - Confident"
+ },
+ "gerti": {
+  "voice_id": "WRDS9wgqjRDxow7GyX3w",
+  "public_owner_id": "63401388829c46440e771c9bfa3aa26cbcad3933a0ecc2b0a77d5153b910b836",
+  "name": "Ivana - Calm"
+ },
+ "rudolf": {
+  "voice_id": "Gbg7vqyL0sYjsoEqVw0j",
+  "public_owner_id": "d7ab56ad2965fec46905ce6a620fbffb949c51bac908728d5933efab83ee01fc",
+  "name": "Andrej - Mild & Calm"
+ }
+}

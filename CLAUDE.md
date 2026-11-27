@@ -32,7 +32,7 @@ Na ladenie je v konzole `window.__game` (stav, npcs, startDialogue, advance, cho
 
 ## Stav (november 2026)
 
-- **Hlas (hotovo):** slovenčina cez edge-tts (`tools-voice.py`, Lukas/Viktoria, 44,1 kHz / 96 kb/s). Angličtina ostala Kokoro.
+- **Hlas (hotovo):** slovenčina ElevenLabs `eleven_v4` (18 hlasov, `tools/voice-elevenlabs.py`), angličtina edge-tts (`tools-voice.py`); 44,1 kHz / 96 kb/s.
 - **Postavy (hotovo):** Microsoft Rocketbox (MIT), `tools/people.sh` (Blender `tools/convert.py` + `tools/pack.mjs`).
   Zdroj sa klonuje sparse do `~/rbwork/rb`. Pozor: materiál z Blendera má `depthWrite: false` (opravuje `prepModel`),
   siete sú po meshopt kvantované (polohy vo svete rátaj cez `applyBoneTransform`), výšku nesie uzol `Bip01`.
@@ -45,7 +45,8 @@ Na ladenie je v konzole `window.__game` (stav, npcs, startDialogue, advance, cho
   Pozor na jedinečné ID uzlov v rámci kapitoly (esbuild hlási duplicitné kľúče). Vozidlá: `src/vehicles.js` (`makeVehicle`).
   Dav: `world.setCrowd('cheer')`, `world.setRepel([{x,z,r}])`; kľak hráča `player.kneel` (kláves C).
 - **Zvuk:** nahrávky v `dist/sfx/*.mp3` (`Audio.sample`, slučky `Audio.loop`, kroky `Audio.step`), inak syntéza. Všetko cez `<audio>` (file://). Po zmene textov: `node tools-export.mjs > lines.json`
-  a `python3 tools-voice.py lines.json` (SK celé; EN len repliky, ktoré v manifeste chýbajú → `en-extra.mp3`).
+  a `python3 tools/voice-elevenlabs.py lines.json --all` (SK cez ElevenLabs, PLATENÉ – pred spustením povedz počet znakov;
+  cache `.voice-cache/sk/`, obsadenie `tools/voice-cast.json`, max. 10 hlasov v účte naraz) + `python3 tools-voice.py lines.json` (EN, edge-tts).
 - Headless test s reálnym GPU: Playwright `channel: 'chrome'` (swiftshader je príliš pomalý).
 - Overenie v prehliadači: `window.__game.loadChapter(i)` načíta kapitolu bez menu; veľkosť `dist/index.html` držať do ~25 MB (teraz ~8 MB).
 - Každý nový zdroj (model, fotka, textúra) zapíš do README s autorom, licenciou a odkazom.

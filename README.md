@@ -22,9 +22,12 @@ Ovládanie: **WASD** chôdza · **myš** rozhliadanie (klikni do hry) · **Shift
 
 ### Dabing (slovenčina / angličtina)
 
-Všetky repliky sú **vopred nahrané neurálnymi hlasmi Microsoft** (`dist/voice/*.mp3`, 44,1 kHz / 96 kb/s) cez balík [edge-tts](https://github.com/rany2/edge-tts) – fungujú v každom prehliadači bez nastavovania. Slovenčina: `sk-SK-LukasNeural` a `sk-SK-ViktoriaNeural`; angličtina: `en-GB-RyanNeural`, `en-GB-ThomasNeural`, `en-GB-SoniaNeural`, `en-GB-LibbyNeural`. Postavy sa líšia len jemne rýchlosťou a výškou hlasu.
+Všetky repliky sú **vopred nahrané** (`dist/voice/*.mp3`, 44,1 kHz / 96 kb/s) – fungujú v každom prehliadači bez nastavovania.
 
-Po úprave textov v `src/story.js` sa dabing pregeneruje takto: `node tools-export.mjs > lines.json` a `python3 tools-voice.py lines.json` (vyžaduje `pip install edge-tts`, `ffmpeg` a internet; trvá 10 – 20 minút). Ukážky jednotlivých replík: `python3 tools-voice.py lines.json --sample out/ candle.k1`.
+- **Slovenčina:** [ElevenLabs](https://elevenlabs.io) (model `eleven_v4`, plán Starter s komerčnou licenciou), každá postava má vlastný slovenský hlas z knižnice ElevenLabs – obsadenie je v `tools/voice-cast.json`. Generuje `python3 tools/voice-elevenlabs.py lines.json --all` (kľúč v `~/.elevenlabs-key`, platené kredity; hotové repliky sa ukladajú do `.voice-cache/sk/` a znova sa neplatia; jednotlivé repliky: `--redo kľúč`).
+- **Angličtina:** neurálne hlasy Microsoft cez balík [edge-tts](https://github.com/rany2/edge-tts): `en-GB-RyanNeural`, `en-GB-ThomasNeural`, `en-GB-SoniaNeural`, `en-GB-LibbyNeural`.
+
+Po úprave textov v `src/story.js` sa dabing pregeneruje takto: `node tools-export.mjs > lines.json`, potom `python3 tools/voice-elevenlabs.py lines.json --all` (slovenčina – pregeneruje len zmenené repliky) a `python3 tools-voice.py lines.json` (angličtina; vyžaduje `pip install edge-tts`, `ffmpeg` a internet; trvá 10 – 20 minút). Ukážky jednotlivých replík: `python3 tools-voice.py lines.json --sample out/ candle.k1`.
 
 ### 3D postavy
 
