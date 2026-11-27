@@ -246,6 +246,18 @@ export function makeCharacter(look = {}) {
   const talk = mixer.clipAction(clipFor(M, 'talk'));
   idle.play(); idle.time = Math.random() * idle.getClip().duration;
   mixer.update(0);
+  // ruka so sviečkou: póza sa vypočíta raz (z pokojovej animácie) a potom sa drží – animácia reči
+  // gestikuluje pravou rukou a skladanie na vrch animácie každý snímok ruku rozhadzovalo
+  let armPose = null;
+  if (candleObj) {
+    root.updateMatrixWorld(true); root.getWorldQuaternion(rq);
+    candleArm(B.R_UpperArm, B.R_Forearm, B.R_Hand, root, rq);
+    if (gripCandle((n) => B[n], gp)) {
+      B.R_Hand.updateWorldMatrix(true, false);
+      gp.y += 0.04; candleObj.position.copy(B.R_Hand.worldToLocal(gp));   // sviečka prechádza päsťou, väčšina trčí nahor
+    }
+    armPose = Object.keys(B).filter((n) => /^R_(Clavicle|UpperArm|Forearm|Hand|Finger)/.test(n)).map((n) => [B[n], B[n].quaternion.clone()]);
+  }
   // osi hlavy (svet hore / bok) v lokálnom priestore kosti – na otáčanie za hráčom a kývanie pri reči
   const iq = head.getWorldQuaternion(new THREE.Quaternion()).invert();
   const upL = new THREE.Vector3(0, 1, 0).applyQuaternion(iq), sideL = new THREE.Vector3(1, 0, 0).applyQuaternion(iq);
@@ -269,14 +281,10 @@ export function makeCharacter(look = {}) {
         b.reset().play(); a.crossFadeTo(b, 0.5, false);
       }
       mixer.update(dt);
-      if (candleObj) {
-        // ruka so sviečkou zdvihnutá pred hruď, sviečka stále zvislo
+      if (armPose) {
+        // ruka so sviečkou zdvihnutá pred hruď (pevná póza), sviečka stále zvislo
+        for (const [b, q] of armPose) b.quaternion.copy(q);
         root.getWorldQuaternion(rq);
-        candleArm(B.R_UpperArm, B.R_Forearm, B.R_Hand, root, rq);
-        if (gripCandle((n) => B[n], gp)) {
-          B.R_Hand.updateWorldMatrix(true, false);
-          gp.y += 0.04; candleObj.position.copy(B.R_Hand.worldToLocal(gp));   // sviečka prechádza päsťou, väčšina trčí nahor
-        }
         candleObj.quaternion.copy(B.R_Hand.getWorldQuaternion(cq).invert()).multiply(rq);
       }
       hy += (yaw - hy) * Math.min(1, dt * 4);
