@@ -8,6 +8,10 @@ import manifest from './voice-manifest.json';
 
 // Nahraný dabing: jeden MP3 „sprite“ na jazyk a kapitolu, manifest = { 'sk/kapitola.uzol': [súbor, začiatok, dĺžka] }
 const players = {};
+// verzia súboru z manifestu (súčet dĺžok replík) – po novom dabingu prehliadač nevezme starý MP3 z cache
+const ver = {};
+for (const m of Object.values(manifest)) ver[m[0]] = (ver[m[0]] || 0) + m[1] + m[2];
+const src = (f) => (window.__voiceBase || 'voice/') + f + '?v=' + Math.round((ver[f] || 0) * 1000).toString(36);
 let cur = null, timer = null, gen = 0;
 function playSprite(lang, key) {
   const m = manifest[`${lang}/${key}`];
@@ -15,7 +19,7 @@ function playSprite(lang, key) {
   const my = gen;
   return new Promise((res) => {
     let a = players[m[0]];
-    if (!a) { a = players[m[0]] = new Audio((window.__voiceBase || 'voice/') + m[0]); a.preload = 'auto'; }
+    if (!a) { a = players[m[0]] = new Audio(src(m[0])); a.preload = 'auto'; }
     const start = () => {
       if (my !== gen) return res(true);
       try { a.currentTime = m[1]; } catch {}
@@ -29,7 +33,7 @@ function playSprite(lang, key) {
 export const voiceDebug = () => Object.entries(players).map(([k, a]) => [k, a.paused, +a.currentTime.toFixed(1), a.readyState, a.error && a.error.code]);
 export function preloadVoice(lang, chapter) {
   const f = `${lang}-${chapter}.mp3`;
-  if (!players[f]) { const a = players[f] = new Audio((window.__voiceBase || 'voice/') + f); a.preload = 'auto'; a.load(); }
+  if (!players[f]) { const a = players[f] = new Audio(src(f)); a.preload = 'auto'; a.load(); }
 }
 
 let voices = [];
