@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { CHAPTERS, CAST, epilogue, AUTHOR_NOTE } from './story.js';
+import { CHAPTERS, CAST, epilogue, epilogueParts, EPILOGUE, AUTHOR_NOTE } from './story.js';
 import { buildWorld } from './world.js';
 import { createAction } from './actions.js';
 import { initBuildings } from './buildings.js';
@@ -209,7 +209,8 @@ function showCard({ kicker, title, sub, body, button, onNext, speak = true, extr
       <button class="primary" id="cardBtn">${button}</button>
     </div>`;
   show(el.card); show(el.hud, false); show(el.dlg, false);
-  if (speak) cardSpeech = Voice.speak(body.replace(/\n/g, ' '), state.lang, CAST.narrator.voice, voiceKey);
+  if (speak) cardSpeech = Array.isArray(speak) ? Voice.seq(speak, state.lang, CAST.narrator.voice)
+    : Voice.speak(body.replace(/\n/g, ' '), state.lang, CAST.narrator.voice, voiceKey);
   $('cardBtn').onclick = () => { Voice.stop(); Audio.sfx('blip'); show(el.card, false); onNext(); };
   $('cardBtn').focus();
 }
@@ -275,19 +276,21 @@ function endGame() {
   { const f = state.flags; track('game_finished', { helpedAnna: !!f.helpedAnna, caught: !!f.caught, keysRang: !!f.keysRang, sirenOnTime: !!f.sirenOnTime, wire: !!f.wire, courage: state.stats.courage, trust: state.stats.trust }); }
   state.maxChapter = CHAPTERS.length - 1;
   save();
+  preloadVoice(state.lang, 'ep');
   showCard({
     kicker: L().epilogue,
     title: state.lang === 'sk' ? 'Sviečky a kľúče' : 'Candles and Keys',
     body: epilogue(state, state.lang),
+    speak: epilogueParts(state).map((k) => [EPILOGUE[k][state.lang], `ep.${k}`]),
     button: L().next,
-    // po epilógu nasleduje odkaz autora (názor, bez dabingu)
+    // po epilógu nasleduje odkaz autora
     onNext: () => (track('author_note_seen'), showCard({
       kicker: AUTHOR_NOTE.kicker[state.lang],
       title: AUTHOR_NOTE.title[state.lang],
       body: AUTHOR_NOTE.body[state.lang].join('\n\n'),
       extra: `<div class="credits">${L().credits}</div>`,
       button: L().menu,
-      speak: false,
+      speak: [[AUTHOR_NOTE.body[state.lang].join(' '), 'ep.note']],
       onNext: () => { clearChapter(); openMenu(); },
     })),
   });

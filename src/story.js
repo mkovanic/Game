@@ -459,53 +459,75 @@ export const CHAPTERS = [
   },
 ];
 
-export function epilogue(state, lang) {
+// Epilóg – odseky podľa toho, ako hráč hral; každý má vlastnú nahrávku (kľúč ep.<názov>)
+export const EPILOGUE = {
+  refused: {
+    sk: 'Jano nikdy nič nepodpísal. Keď sa v deväťdesiatych rokoch otvorili zväzky ŠtB, našiel v nich svoje meno – ako „nespoľahlivý element“. Bol na to hrdý.',
+    en: 'Jano never signed anything. When the ŠtB files were opened in the 1990s, he found his name in them – listed as an “unreliable element”. He was proud of it.',
+  },
+  promised: {
+    sk: 'Jano dodržal sľub. Číslo muža v koženom kabáte spálil v kachliach ešte v ten novembrový večer.',
+    en: 'Jano kept his promise. He burned the number of the man in the leather coat in the stove that same November evening.',
+  },
+  hesitated: {
+    sk: 'Číslo muža v koženom kabáte Jano dlho nosil v peňaženke. Nikdy nezavolal. Ale ten pocit, že váhal, si pamätá dodnes.',
+    en: 'Jano carried the leather-coat man\'s number in his wallet for a long time. He never called. But he still remembers the feeling of having hesitated.',
+  },
+  anna: {
+    sk: 'Pani Anna sa dožila slobody. Sviečku z toho marcového večera mala do smrti položenú na kredenci – vedľa fotky chlapca, ktorý ju zdvihol z mokrej dlažby.',
+    en: 'Mrs Anna lived to see freedom. Until she died, the candle from that March evening stood on her sideboard – next to a photo of the boy who lifted her from the wet cobblestones.',
+  },
+  caught: {
+    sk: 'V zväzku je aj záznam zo 16. novembra: „Rozširoval tlačoviny pred univerzitou.“ Dnes ho má zarámovaný.',
+    en: 'The file also holds an entry from 16 November: “Distributed printed matter outside the university.” Today he keeps it framed.',
+  },
+  keys: {
+    sk: 'Keď dnes počuje poludňajšiu sirénu alebo štrngot kľúčov, na chvíľu zastane. Vtedy tým zvukom dával takt celému námestiu.',
+    en: 'When he hears a noon siren or the jingle of keys today, he stops for a moment. Back then he set the rhythm for a whole square with those sounds.',
+  },
+  wire: {
+    sk: 'Kúsok ostnatého drôtu z Bergu má dodnes v zásuvke písacieho stola.',
+    en: 'He still keeps the piece of barbed wire from Berg in his desk drawer.',
+  },
+  commissioner: {
+    sk: 'V júni 1990 bol volebným komisárom v prvých slobodných voľbách od roku 1946.',
+    en: 'In June 1990 he served on an electoral commission in the first free elections since 1946.',
+  },
+  voted: {
+    sk: 'V júni 1990 išiel prvýkrát v živote voliť naozaj slobodne. Spolu s otcom.',
+    en: 'In June 1990 he voted, truly freely, for the first time in his life. Together with his father.',
+  },
+  katka: {
+    sk: 'S Katkou zostali spolu. Každý rok 17. novembra zapália sviečku – a zaštrngajú kľúčmi.',
+    en: 'He and Katka stayed together. Every year on 17 November they light a candle – and jingle their keys.',
+  },
+  katkaAbroad: {
+    sk: 'Katka odišla študovať do zahraničia. Píšu si dodnes. Každý rok 17. novembra jej pošle fotku sviečky.',
+    en: 'Katka went abroad to study. They still write to each other. Every year on 17 November he sends her a photo of a candle.',
+  },
+  republic: {
+    sk: '1. januára 1993 vznikla samostatná Slovenská republika. Sloboda, za ktorú stáli na námestiach, nie je samozrejmosť – treba ju chrániť každý deň.',
+    en: 'On 1 January 1993 the independent Slovak Republic was born. The freedom they stood for in the squares is not to be taken for granted – it has to be protected every day.',
+  },
+};
+
+export function epilogueParts(state) {
   const { courage, trust } = state.stats;
   const f = state.flags;
-  const sk = [], en = [];
-  if (f.refused) {
-    sk.push('Jano nikdy nič nepodpísal. Keď sa v deväťdesiatych rokoch otvorili zväzky ŠtB, našiel v nich svoje meno – ako „nespoľahlivý element“. Bol na to hrdý.');
-    en.push('Jano never signed anything. When the ŠtB files were opened in the 1990s, he found his name in them – listed as an “unreliable element”. He was proud of it.');
-  } else if (f.promised) {
-    sk.push('Jano dodržal sľub. Číslo muža v koženom kabáte spálil v kachliach ešte v ten novembrový večer.');
-    en.push('Jano kept his promise. He burned the number of the man in the leather coat in the stove that same November evening.');
-  } else {
-    sk.push('Číslo muža v koženom kabáte Jano dlho nosil v peňaženke. Nikdy nezavolal. Ale ten pocit, že váhal, si pamätá dodnes.');
-    en.push('Jano carried the leather-coat man\'s number in his wallet for a long time. He never called. But he still remembers the feeling of having hesitated.');
-  }
-  if (f.helpedAnna) {
-    sk.push('Pani Anna sa dožila slobody. Sviečku z toho marcového večera mala do smrti položenú na kredenci – vedľa fotky chlapca, ktorý ju zdvihol z mokrej dlažby.');
-    en.push('Mrs Anna lived to see freedom. Until she died, the candle from that March evening stood on her sideboard – next to a photo of the boy who lifted her from the wet cobblestones.');
-  }
-  if (f.caught) {
-    sk.push('V zväzku je aj záznam zo 16. novembra: „Rozširoval tlačoviny pred univerzitou.“ Dnes ho má zarámovaný.');
-    en.push('The file also holds an entry from 16 November: “Distributed printed matter outside the university.” Today he keeps it framed.');
-  }
-  if (f.keysRang && f.sirenOnTime) {
-    sk.push('Keď dnes počuje poludňajšiu sirénu alebo štrngot kľúčov, na chvíľu zastane. Vtedy tým zvukom dával takt celému námestiu.');
-    en.push('When he hears a noon siren or the jingle of keys today, he stops for a moment. Back then he set the rhythm for a whole square with those sounds.');
-  }
-  if (f.wire) {
-    sk.push('Kúsok ostnatého drôtu z Bergu má dodnes v zásuvke písacieho stola.');
-    en.push('He still keeps the piece of barbed wire from Berg in his desk drawer.');
-  }
-  if (courage >= 4) {
-    sk.push('V júni 1990 bol volebným komisárom v prvých slobodných voľbách od roku 1946.');
-    en.push('In June 1990 he served on an electoral commission in the first free elections since 1946.');
-  } else {
-    sk.push('V júni 1990 išiel prvýkrát v živote voliť naozaj slobodne. Spolu s otcom.');
-    en.push('In June 1990 he voted, truly freely, for the first time in his life. Together with his father.');
-  }
-  if (trust >= 4) {
-    sk.push('S Katkou zostali spolu. Každý rok 17. novembra zapália sviečku – a zaštrngajú kľúčmi.');
-    en.push('He and Katka stayed together. Every year on 17 November they light a candle – and jingle their keys.');
-  } else {
-    sk.push('Katka odišla študovať do zahraničia. Píšu si dodnes. Každý rok 17. novembra jej pošle fotku sviečky.');
-    en.push('Katka went abroad to study. They still write to each other. Every year on 17 November he sends her a photo of a candle.');
-  }
-  sk.push('1. januára 1993 vznikla samostatná Slovenská republika. Sloboda, za ktorú stáli na námestiach, nie je samozrejmosť – treba ju chrániť každý deň.');
-  en.push('On 1 January 1993 the independent Slovak Republic was born. The freedom they stood for in the squares is not to be taken for granted – it has to be protected every day.');
-  return (lang === 'sk' ? sk : en).join('\n\n');
+  return [
+    f.refused ? 'refused' : f.promised ? 'promised' : 'hesitated',
+    f.helpedAnna && 'anna',
+    f.caught && 'caught',
+    f.keysRang && f.sirenOnTime && 'keys',
+    f.wire && 'wire',
+    courage >= 4 ? 'commissioner' : 'voted',
+    trust >= 4 ? 'katka' : 'katkaAbroad',
+    'republic',
+  ].filter(Boolean);
+}
+
+export function epilogue(state, lang) {
+  return epilogueParts(state).map((k) => EPILOGUE[k][lang]).join('\n\n');
 }
 
 // Odkaz autora – zobrazuje sa na webe (tools/build-site.mjs) aj na konci hry po epilógu. Je to názor autora, nie historický výklad.

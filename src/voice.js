@@ -77,6 +77,18 @@ export const Voice = {
     return this.synth(text, lang, opts);
   },
 
+  // viac replík za sebou (epilóg) – nahrávka, inak syntéza; Voice.stop() preruší celý rad
+  async seq(items, lang, opts = {}) {
+    if (!this.enabled) return;
+    this.stop(); const my = gen;
+    for (const [text, key] of items) {
+      if (my !== gen) return;
+      if (key && await playSprite(lang, key)) continue;
+      if (my !== gen) return;
+      await this.synth(text, lang, opts);
+    }
+  },
+
   synth(text, lang, { g = 'm', pitch = 1, rate = 1 } = {}) {
     return new Promise((resolve) => {
       if (!this.enabled || !window.speechSynthesis || !text || text === '…') return resolve();
